@@ -11,3 +11,23 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+.nav-card{
+  border: 1px solid rgb(103, 103, 238);
+  padding: 30px 40px;
+}
+.custom-input {
+  border: 2px solid #0D6EFD !important;
+  color: #0D6EFD !important;
+  box-shadow: none !important;   /* remove Bootstrap outline shadow */
+}
+
+.custom-input::placeholder {
+  font-weight: bold;
+  color: #0D6EFD;  /* make placeholder same color */
+}
+
+.custom-input:focus {
+  border-color: #0D6EFD !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
