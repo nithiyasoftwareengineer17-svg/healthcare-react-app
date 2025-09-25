@@ -8,7 +8,7 @@ export const readExcelFile = async () => {
   const sheetName = workbook.SheetNames[0]; // first sheet
   const worksheet = workbook.Sheets[sheetName];
   const jsonData = XLSX.utils.sheet_to_json(worksheet);
-  console.log(jsonData)
+  //console.log(jsonData)
   return jsonData;
   
 };
