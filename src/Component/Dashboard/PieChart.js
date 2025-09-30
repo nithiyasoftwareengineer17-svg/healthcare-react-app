@@ -1,8 +1,8 @@
 import React from "react";
 import { Pie } from "react-chartjs-2";
-import { Chart as ChartJS, ArcElement, Title, Tooltip, Legend } from "chart.js";
+import { Chart as ChartJS, ArcElement, Title,Tooltip, Legend } from "chart.js";
 
-ChartJS.register(ArcElement, Title, Tooltip, Legend);
+ChartJS.register(ArcElement, Title,Tooltip, Legend);
 
 const BillingPieChart = ({ billedAmount, insurancePayments }) => {
   const data = {
@@ -35,15 +35,8 @@ const BillingPieChart = ({ billedAmount, insurancePayments }) => {
           },
         },
       },
-       datalabels: {
-        color: "#fff",
-        font: { weight: "bold", size: 14 },
-        formatter: (value, context) => {
-          let total = context.dataset.data.reduce((a, b) => a + b, 0);
-          let percentage = ((value / total) * 100).toFixed(1) + "%";
-          return percentage; // shows percentage inside pie
-        },
-      },
+      
+    
     },
   };
 

@@ -36,9 +36,12 @@ function PatientDetails() {
     );
   }
 
-  const headers = Object.keys(data[0]);
+    const headers = Object.keys(data[0]);
+    console.log(headers)
+    console.log(Object.values(data[0]));
 
-  // 🔍 Filter rows by search (Claim ID only)
+ 
+  // 🔍 Filter rows by search (Claim ID only)==> It will decide the number of records
 const filteredData = data.filter((row) =>
   ["Claim ID", "Insurance Company", "Patient"].some((key) =>
     row[key]?.toString().toLowerCase().includes(search.toLowerCase())
@@ -47,10 +50,12 @@ const filteredData = data.filter((row) =>
 
   // 📄 Pagination logic
   const indexOfLastRow = currentPage * rowsPerPage;
+  console.log(indexOfLastRow) // page : 3 lastcord :10 =3*10 =30
   const indexOfFirstRow = indexOfLastRow - rowsPerPage;
-  const currentRows = filteredData.slice(indexOfFirstRow, indexOfLastRow);
+  console.log(indexOfFirstRow)// firscode 30-10 = 20
+  const currentRows = filteredData.slice(indexOfFirstRow, indexOfLastRow);// filteredData.slice(20, 30); => 21-30 for page 3
 
-  const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+  const totalPages = Math.ceil(filteredData.length / rowsPerPage); //Filtered data /10 = 23/10= 2.3= 3
 
   return (
     <div style={{ paddingTop: "65px" }}>
@@ -59,22 +64,6 @@ const filteredData = data.filter((row) =>
           <h2 style={{ fontWeight: 700 }}>Patient Data</h2>
         </div>
 
-        {/* 🔍 Search Input */}
-        {/* <div className="d-flex justify-content-end mb-3">
-          <div className="input-group" style={{ maxWidth: "410px" }}>
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="form-control custom-input"
-              placeholder="Search Claim ID/Insurance Company/Patient"
-              aria-label="Search"
-            />
-            <span className="input-group-text custom-input">
-              <i className="bi bi-search" style={{color:"blue"}}></i>
-            </span>
-          </div>
-        </div> */}
         <div className="d-flex justify-content-end mb-3">
             <div className="input-group" style={{ maxWidth: "410px" }}>
               <input
@@ -98,7 +87,6 @@ const filteredData = data.filter((row) =>
                 }}
               >
                 <i className="bi bi-search"></i>
-                {/* <i className="bi bi-search" style={{ color: "blue" }}></i> */}
               </button>
             </div>
           </div>
